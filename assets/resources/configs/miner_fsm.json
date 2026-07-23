@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "initialState": "State_GoHome",
+  "states": {
+    "State_GoHome": {
+      "location": "shack",
+      "enter": [
+        { "log": "[Script]: Walkin home in the hot n' thusty heat of the desert" }
+      ],
+      "execute": [
+        { "log": "[Script]: Back at the shack. yer siree!" },
+        {
+          "if": { "method": "Fatigued" },
+          "then": [{ "changeState": "State_Sleep" }],
+          "else": [{ "changeState": "State_GoToMine" }]
+        }
+      ],
+      "exit": [
+        { "log": "[Script]: Puttin' mah boots on n' gettin' ready for a day at the mine" }
+      ]
+    },
+    "State_Sleep": {
+      "location": "shack",
+      "enter": [
+        { "log": "[Script]: Miner {Name} is dozin off", "interpolate": true }
+      ],
+      "execute": [
+        {
+          "if": { "method": "Fatigued" },
+          "then": [
+            { "log": "[Script]: ZZZZZZ... " },
+            { "method": "DecreaseFatigue" }
+          ],
+          "else": [{ "changeState": "State_GoToMine" }]
+        }
+      ],
+      "exit": [
+        { "log": "[Script]: Miner {Name} is feelin' mighty refreshed!", "interpolate": true }
+      ]
+    },
+    "State_GoToMine": {
+      "location": "goldmine",
+      "enter": [
+        { "log": "[Script]: Miner {Name} enters goldmine", "interpolate": true }
+      ],
+      "execute": [
+        { "method": "IncreaseFatigue" },
+        { "method": "AddToGoldCarried", "args": [2] },
+        { "log": "[Script]: Miner {Name} has got {GoldCarried} nuggets", "interpolate": true },
+        {
+          "if": {
+            "compare": {
+              "left": { "method": "GoldCarried" },
+              "op": ">",
+              "right": 4
+            }
+          },
+          "then": [
+            {
+              "log": "[Script]: Miner {Name} decides to go home, with his pockets full of nuggets",
+              "interpolate": true
+            },
+            { "changeState": "State_GoHome" }
+          ]
+        }
+      ],
+      "exit": [
+        { "log": "[Script]: Miner {Name} exits goldmine", "interpolate": true }
+      ]
+    }
+  }
+}

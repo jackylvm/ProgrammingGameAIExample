@@ -1,0 +1,11 @@
+{
+  "NumBots": 3,
+  "Bot_MaxHealth": 100,
+  "Bot_MaxSpeed": 80,
+  "Bolt_Damage": 10,
+  "Blaster_FiringFreq": 3,
+  "Bot_ExploreGoalTweaker": 0.3,
+  "Bot_AttackGoalTweaker": 1.0,
+  "Bot_HealthGoalTweaker": 1.0,
+  "Bot_AggroGoalTweaker": 2.0
+}
